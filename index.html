@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DACO-U27 | Mini LCR Meter</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<!-- 1. TITLE -->
+<header>
+  <h1>DACO-U27 | Mini LCR Meter</h1>
+  <p>A pocket LCR meter with the feel of a classic DMM and a modern touch display</p>
+</header>
+
+<main>
+
+<!-- 2. TEAM: replace each .ph div with <img src="images/andy.jpg" alt="Andy Lee"> -->
+<section>
+  <h2>The Team</h2>
+  <div class="team">
+    <figure><img src="images/omar.jpg" alt="Mohamed Omar"><figcaption>Mohamed Omar<span> CompE, Class of '27</span></figcaption>
+    </figure>
+    <figure><img src="images/andy.jpg" alt="Andy Lee"><figcaption>Andy Lee<span> CompE, Class of '27</span></figcaption>
+    </figure>
+    <figure><img src="images/dublin.jpg" alt="Dublin Flynn"><figcaption>Dublin Flynn<span> CompE, Class of '27</span></figcaption>
+    </figure>
+    <figure><img src="images/caiden.jpg" alt="Caiden Winick"><figcaption>Caiden Winick<span> EE, Class of '27</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. PRODUCT -->
+<section>
+  <div class="two">
+    <div>
+      <h2>What it does</h2>
+      <p>Probe a component using the two probe jacks and the meter tells you its
+         resistance, capacitance or inductance plus its phase angle, all on a simple
+         touch screen. Auto mode picks R, L or C for you.</p>
+      <p>We built it for electronics hobbyists who want a meter that feels familiar.</p>
+    </div>
+    <img src="images/lcr_cover.jpg" alt="LCR Cover Image">
+  </div>
+  <div class="stats">
+    <div><b>1 kHz</b>test signal</div>
+    <div><b>R · L · C</b>auto-detect</div>
+    <div><b>&lt;5%</b>typical error</div>
+    <div><b>500 mAh</b>LiPo battery</div>
+  </div>
+</section>
+
+<!-- 4. HOW IT WORKS -->
+<section>
+  <h2>How it measures</h2>
+  <ol class="chain">
+    <li><b>Make a sine wave:</b> The PIC24 steps through a sine lookup table to set a PWM pin's duty cycle. An op-amp filter
+      smooths the PWM into a clean 1&nbsp;kHz sine.</li>
+    <li><b>Drive the part:</b> The sine goes through the component under test (DUT).</li>
+    <li><b>Sense voltage and current</b> through high-gain and low-gain amplifiers.</li>
+    <li><b>Sample:</b> The 10-bit ADC takes a reading every 40&nbsp;&micro;s.</li>
+    <li><b>Demodulate (I/Q):</b> Each signal is split into real and imaginary parts. If the high-gain channel clips, the firmware switches to low gain.</li>
+    <li><b>Do the math</b> and show the result on the LCD.</li>
+  </ol>
+  <div class="formula">
+    Z = V / I = R + jX &nbsp;&nbsp;|&nbsp;&nbsp; &omega; = 2&pi;&middot;1000<br>
+    C = &minus;1 / (&omega;X) &nbsp;&nbsp;|&nbsp;&nbsp; L = X / &omega;
+  </div>
+  <img src="images/pcb-annotated.jpg" alt="Annotated LCR meter PCB">
+</section>
+
+<!-- 5. ACCURACY -->
+<section>
+  <h2>Tested accuracy</h2>
+  <table>
+    <tr><th>Part</th><th>Actual</th><th>Measured</th><th>Error</th></tr>
+    <tr><td>Resistor</td><td>10 &Omega;</td><td>9.94 &Omega;</td><td>0.6%</td></tr>
+    <tr><td>Resistor</td><td>4.7 k&Omega;</td><td>4.65 k&Omega;</td><td>1.0%</td></tr>
+    <tr><td>Resistor</td><td>12 k&Omega;</td><td>12.10 k&Omega;</td><td>0.8%</td></tr>
+    <tr><td>Capacitor</td><td>22 nF</td><td>22.5 nF</td><td>2.3%</td></tr>
+    <tr><td>Capacitor</td><td>1 &micro;F</td><td>961 nF</td><td>3.9%</td></tr>
+    <tr><td>Inductor</td><td>1 mH</td><td>970 &micro;H</td><td>3.0%</td></tr>
+    <tr><td>Inductor</td><td>100 mH</td><td>97.6 mH</td><td>2.4%</td></tr>
+  </table>
+</section>
+
+<!-- 6. SCREEN -->
+<section>
+  <div class="two">
+    <img src="images/screen.jpg" alt="DACO-U27 touch screen showing a reading">
+    <div>
+      <h2>Touch screen</h2>
+      <p>1.28" round LCD showing the mode, test frequency, value with units,
+         and phase angle.</p>
+      <p><code>MODE</code> cycles Auto / R / C / L.<br>
+         <code>ZERO</code> cancels out probe resistance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ENCLOSURE + INTERNAl VIEW -->
+<section>
+  <h2>Enclosure</h2>
+  <p>Designed in PTC Creo and 3D-printed in PLA. Consists of a base, a lid and two clamp bars that
+     hold the display in its pocket. Heat-set brass inserts for the screws, and the
+     battery tucks in a corner.</p>
+  <img src="images/enclosure.jpg" alt="Internal view of the DACO-U27 enclosure">
+</section>
+
+<!-- 8. VIDEO -->
+<section>
+  <h2>Final product</h2>
+  <div class="video">
+    <iframe src="https://drive.google.com/file/d/1yKsKJe9YZYlmOVhYcNBkQShiFTW2BybZ/preview" title="DACO-U27 demo"
+      allow="autoplay" allowfullscreen></iframe>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
